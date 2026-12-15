@@ -1,0 +1,33 @@
+name: 해석 실행 기록 (Run report)
+description: 모듈을 써 본 결과(모델 자료 없이)를 보내 주세요. Share how a module performed — no model data.
+title: "[실행 기록] MOD-###"
+labels: ["run-report"]
+body:
+  - type: markdown
+    attributes:
+      value: "형상·하중·재료 값·회사·개인 정보는 넣지 마세요. Do not include geometry, loads, material values or personal data."
+  - type: textarea
+    id: record
+    attributes:
+      label: run_record.toml
+      description: 결과 폴더의 run_record.toml 내용을 붙여 주세요
+      render: toml
+    validations: { required: true }
+  - type: dropdown
+    id: compared
+    attributes:
+      label: 무엇과 비교했나요 / Compared with
+      options: ["비교 안 함", "정해(해석해)", "시험", "다른 솔버(CalculiX·Abaqus·LS-DYNA 등)"]
+  - type: input
+    id: accuracy
+    attributes: { label: "정확도 의견 / Accuracy (예: 시험 대비 +3 %)" }
+  - type: textarea
+    id: problem
+    attributes: { label: "문제·고친 점 / Problems or changes" }
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 동의 / Consent
+      options:
+        - label: 모델 자료·개인정보가 없음을 확인했고, 이 기록을 알고리즘 개선에 쓰는 데 동의합니다.
+          required: true

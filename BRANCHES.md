@@ -36,3 +36,9 @@ platform = "pc" | "phone" | "tablet" | "server"
 ## 4. 받는 곳·검토
 - 이슈 양식 하나: `.github/ISSUE_TEMPLATE/record.yml` (비공개 저장소, 공개 starworks-cae-feedback 같음) — 첫 칸에서 갈래 고름.
 - 주 1회 월요일 검토 보고(REVIEW.md) 절: ① CAD ② 로봇 ③ 해석. 갈래별 고칠 거리는 담당 스레드로.
+
+## 5. 떼어 내기 (대표님 12/16: 나중에 한 번에 빼고 다른 사람에게 줄 수 있게)
+- 환류는 **이 `feedback/` 폴더 + `.github/ISSUE_TEMPLATE/record.yml` 두 곳에만** 있다. 솔버·소재·비선형 카드·swcae 는 이 폴더를 읽지도 기대지도 않는다(규칙: 새 코드도 feedback/ 를 참조하지 말 것).
+- 빼는 법: `git rm -r feedback .github/ISSUE_TEMPLATE/record.yml` 후 AGENTS.md 의 "사용 기록" 두 줄(꼭 지킬 것 1줄, 지도 1줄)을 지우고, 정기 검토 예약 작업을 끔. 공개 저장소 starworks-cae-feedback 는 통째로 보관(Archive) 또는 삭제.
+- 솔버가 결과 폴더에 쓰는 run_record.toml 은 그냥 결과 파일 하나라서 남아도 해가 없다(보내는 기능은 솔버에 없음).
+- CAD 쪽 [기록 보내기] 단추·횟수 세기도 **파일 하나(예 ext/feedback/record.js)와 index.html 한 줄**로만 두어 같이 뺄 수 있게 한다.

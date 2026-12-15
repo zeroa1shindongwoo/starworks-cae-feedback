@@ -6,6 +6,8 @@ Star CAD Craft 의 해석 모듈(구조·유동·전자기장·진동 등)을 �
 Please share how our analysis modules performed. **We do not want your model data** — only the `run_record.toml` summary (size, convergence statistics, algorithm ids) and your accuracy notes.
 
 ## 보내는 법 / How
+- 해석 결과: "해석 실행 기록 (Run report)" 양식
+- 모델링 사용: "모델링 사용 기록 (Usage report)" 양식 — 명령 이름·횟수만 (USAGE_RECORD.md)
 1. **Issues → New issue → "해석 실행 기록 (Run report)"**
 2. run_record.toml 내용을 붙이고, 무엇과 비교했는지·정확도·문제를 적고, 동의에 체크.
 

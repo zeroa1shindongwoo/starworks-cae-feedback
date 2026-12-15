@@ -1,0 +1,40 @@
+name: 사용 기록 보내기 (Usage / run record)
+description: CAD·로봇·해석을 어떻게 쓰셨는지 보내 주세요 — 모델 자료 없이. Share how you used Star CAD Craft — no model data.
+title: "[기록] "
+labels: ["record"]
+body:
+  - type: markdown
+    attributes:
+      value: "치수·형상·좌표·하중·재료 값·프로그램 내용·파일/회사/사람 이름은 넣지 마세요. No dimensions, geometry, coordinates, loads, material values, program contents or names."
+  - type: dropdown
+    id: branch
+    attributes:
+      label: 갈래 / Branch
+      options: ["① CAD(모델링) / Modeling", "② 로봇(카메라·CAM) / Robot", "③ 해석(FEM·유동·전자기) / Analysis"]
+      multiple: true
+    validations: { required: true }
+  - type: textarea
+    id: record
+    attributes:
+      label: 기록 파일 / Record file (swx-record .toml)
+      description: CAD·로봇은 usage_record.toml, 해석은 결과 폴더의 run_record.toml
+      render: toml
+    validations: { required: true }
+  - type: dropdown
+    id: compared
+    attributes:
+      label: (해석만) 무엇과 비교했나요 / Compared with
+      options: ["해당 없음", "비교 안 함", "정해(해석해)", "시험", "다른 솔버(CalculiX·Abaqus·LS-DYNA 등)"]
+  - type: input
+    id: accuracy
+    attributes: { label: "(해석만) 정확도 의견 / Accuracy" }
+  - type: textarea
+    id: notes
+    attributes: { label: "어려웠던 것·있었으면 하는 것·고친 것 / Hard parts, wishes, changes" }
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 동의 / Consent
+      options:
+        - label: 모델 자료·개인정보가 없음을 확인했고, 이 기록을 개선에 쓰는 데 동의합니다. / I confirm no model or personal data and agree to its use for improvement.
+          required: true

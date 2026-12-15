@@ -10,7 +10,8 @@
 
 ## usage_record.toml (CAD 가 세션 끝·하루 끝에 한 파일)
 ```toml
-schema    = "swx-usage-record/1"
+schema    = "swx-record/1"
+branch    = "cad"
 cad_version = "V233.30"
 period    = "2026-12-16"        # 날짜(시각 없음)
 platform  = "pc" | "phone" | "tablet"
@@ -53,7 +54,7 @@ wish = ""                       # 있었으면 하는 기능 한 줄
 ```
 
 ## 보내는 길
-- 비공개 저장소 협업자: 이슈 양식 "모델링 사용 기록"(.github/ISSUE_TEMPLATE/usage_report.yml).
+- 비공개 저장소 협업자: 이슈 양식 하나(.github/ISSUE_TEMPLATE/record.yml, 갈래 "CAD").
 - 외부 사용자: 공개 저장소 starworks-cae-feedback 같은 양식. 나중에 CAD [사용 기록 보내기](동의 창) 단추도 같은 양식으로.
 
 ## 정기 검토(주 1회, REVIEW.md 와 같은 날)에서 보는 것

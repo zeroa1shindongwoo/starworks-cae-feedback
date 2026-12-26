@@ -1,0 +1,28 @@
+name: 해석 경험 기록 보내기 (Run report)
+description: 어디서 오류가 났고 어떻게 고쳤는지, 해석 시간·모델 크기·시간을 줄인 설정과 효과 — 모델 자료 없이. Where it failed, how you fixed it, run time, model size and which settings made it faster — no model data.
+title: "[해석 기록] "
+labels: ["run-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        AI(Claude·GPT·Gemini)가 작업 폴더 `starcad_reports/` 에 써 둔 `.toml` 파일 내용을 그대로 붙여 주세요. 형식: [RUN_REPORT.md](https://github.com/zeroa1shindongwoo/starworks-cae-feedback/blob/main/RUN_REPORT.md)
+        **넣지 마세요**: 형상·좌표·절점 목록·하중/재료의 실제 값·파일 경로·파일/부품/회사/사람 이름·품번.
+        **넣어 주세요**: 설정값(Δt·질량 배율·격자 크기·아워글래스·접촉·허용치·코어 수), 걸린 시간, 요소 수, 오류와 고친 법.
+        Paste the `.toml` your AI wrote in `starcad_reports/`. No geometry, coordinates, real load/material values, paths or names. Settings, times, element counts, errors and fixes are what we need.
+  - type: textarea
+    id: report
+    attributes:
+      label: 기록 파일 / Report file (swx-report/1 .toml)
+      render: toml
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes: { label: "더 하실 말씀 (선택) / Anything else (optional)" }
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 동의 / Consent
+      options:
+        - label: 모델 자료·개인정보·회사 자료가 없음을 확인했고, 이 기록을 프로그램 개선(최적 설정 찾기)에 쓰는 데 동의합니다. / I confirm there is no model, personal or company data and agree to its use for improving the program.
+          required: true
